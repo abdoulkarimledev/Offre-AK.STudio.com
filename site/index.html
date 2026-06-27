@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos forfaits — Créez votre boutique en ligne</title>
+  <meta name="description"
+    content="Des sites e-commerce premium pour commerçants nigériens, à partir de 12 000 FCFA. Commandez directement via WhatsApp.">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+
+</head>
+
+<body>
+  <style>
+    /* ============================================================
+   VARIABLES
+   ============================================================ */
+    :root {
+      --noir: #0D0D0D;
+      --gris1: #161616;
+      --gris2: #1E1E1E;
+      --gris3: #2A2A2A;
+      --or: #C9A96E;
+      --or-dim: rgba(201, 169, 110, 0.14);
+      --bordeaux: #8B2535;
+      --blanc: #F5F0E8;
+      --blanc-dim: rgba(245, 240, 232, 0.6);
+      --vert: #5fd685;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Montserrat', sans-serif;
+      --radius: 10px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      --shadow: 0 16px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--noir);
+      color: var(--blanc);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- HERO / EN-TÊTE ---------- */
+    .topbar {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--gris3);
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: .03em;
+    }
+
+    .brand span {
+      color: var(--or);
+    }
+
+    .topbar__contact {
+      font-size: .8rem;
+      color: var(--blanc-dim);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 70px 0 30px;
+    }
+
+    .hero__eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .7rem;
+      color: var(--or);
+      background: var(--or-dim);
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3rem);
+      max-width: 18ch;
+      margin: 0 auto;
+      line-height: 1.15;
+    }
+
+    .hero h1 em {
+      color: var(--or);
+      font-style: normal;
+    }
+
+    .hero p {
+      max-width: 46ch;
+      margin: 18px auto 0;
+      color: var(--blanc-dim);
+      font-size: 1rem;
+    }
+
+    /* ---------- TOGGLE PAIEMENT ---------- */
+    .toggle-row {
+      display: flex;
+      justify-content: center;
+      margin: 38px 0 14px;
+    }
+
+    .toggle {
+      display: inline-flex;
+      background: var(--gris1);
+      border: 1px solid var(--gris3);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .toggle button {
+      border: none;
+      background: none;
+      color: var(--blanc-dim);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+      transition: all .3s var(--ease);
+    }
+
+    .toggle button.is-active {
+      background: var(--or);
+      color: var(--noir);
+    }
+
+    .toggle-hint {
+      text-align: center;
+      font-size: .76rem;
+      color: var(--blanc-dim);
+      margin-bottom: 50px;
+    }
+
+    /* ---------- GRILLE DE PRIX ---------- */
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding-bottom: 80px;
+    }
+
+    @media (min-width:860px) {
+      .plans {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+      }
+    }
+
+    .plan-card {
+      background: var(--gris1);
+      border: 1px solid var(--gris3);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: transform .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .plan-card.is-highlight {
+      border-color: var(--or);
+      background: linear-gradient(160deg, var(--gris1), var(--gris2));
+    }
+
+    .plan-card__ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 13px 22px;
+      font-size: .7rem;
+      letter-spacing: .04em;
+      color: var(--or);
+      background: var(--or-dim);
+      border-bottom: 1px solid var(--gris3);
+    }
+
+    .plan-card__ribbon span:last-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--blanc-dim);
+      text-transform: uppercase;
+      font-size: .66rem;
+    }
+
+    .plan-card__body {
+      padding: 30px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .plan-card__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .plan-card__name {
+      font-size: 1.55rem;
+    }
+
+    .plan-card__badge {
+      background: var(--or);
+      color: var(--noir);
+      font-size: .66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .plan-card__tagline {
+      color: var(--blanc-dim);
+      font-size: .88rem;
+      margin-bottom: 22px;
+    }
+
+    .plan-card__price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .plan-card__price strong {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      color: var(--blanc);
+    }
+
+    .plan-card__price small {
+      font-size: .95rem;
+      color: var(--blanc-dim);
+    }
+
+    .plan-card__period {
+      font-size: .78rem;
+      color: var(--blanc-dim);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .plan-card__divider {
+      border: none;
+      border-top: 1px solid var(--gris3);
+      margin: 0 0 22px;
+    }
+
+    .plan-card__features {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .plan-card__features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .86rem;
+      color: var(--blanc-dim);
+    }
+
+    .plan-card__features li.is-strong {
+      color: var(--blanc);
+      font-weight: 500;
+    }
+
+    .plan-card__features li svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--vert);
+    }
+
+    .btn-buy {
+      display: block;
+      width: 100%;
+      text-align: center;
+      border: none;
+      border-radius: 6px;
+      padding: 15px 0;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+
+    .btn-buy--primary {
+      background: var(--or);
+      color: var(--noir);
+    }
+
+    .btn-buy--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -8px var(--or);
+    }
+
+    .btn-buy--ghost {
+      background: transparent;
+      border: 1px solid var(--gris3);
+      color: var(--blanc);
+    }
+
+    .btn-buy--ghost:hover {
+      border-color: var(--or);
+      color: var(--or);
+    }
+
+    /* ---------- BANDEAU CONFIANCE ---------- */
+    .trust {
+      padding: 0 0 70px;
+    }
+
+    .trust__inner {
+      background: var(--gris1);
+      border: 1px solid var(--gris3);
+      border-radius: var(--radius);
+      padding: 30px;
+      display: grid;
+      gap: 22px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width:700px) {
+      .trust__inner {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .trust__item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .trust__item span {
+      font-size: 1.3rem;
+    }
+
+    .trust__item strong {
+      display: block;
+      font-size: .9rem;
+      margin-bottom: 3px;
+    }
+
+    .trust__item p {
+      font-size: .8rem;
+      color: var(--blanc-dim);
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq {
+      padding-bottom: 80px;
+    }
+
+    .faq h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 36px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--gris3);
+      padding: 18px 0;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-size: .95rem;
+      font-weight: 500;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      color: var(--or);
+    }
+
+    .faq-item[open] summary::after {
+      content: '–';
+    }
+
+    .faq-item p {
+      color: var(--blanc-dim);
+      font-size: .86rem;
+      margin-top: 12px;
+      max-width: 70ch;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .site-footer {
+      border-top: 1px solid var(--gris3);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--blanc-dim);
+      font-size: .78rem;
+    }
+
+    /* ---------- MODALE COMMANDE ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+      animation: fadeIn .25s var(--ease);
+    }
+
+    .modal-overlay[hidden] {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal {
+      position: relative;
+      background: var(--gris1);
+      border: 1px solid var(--gris3);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      max-width: 440px;
+      width: 100%;
+      animation: modalIn .35s var(--ease);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--blanc-dim);
+      font-size: 1.5rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+
+    .modal__close:hover {
+      background: var(--or-dim);
+      color: var(--or);
+    }
+
+    .modal__plan-recap {
+      background: var(--gris2);
+      border: 1px solid var(--gris3);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal__plan-recap strong {
+      font-size: .92rem;
+    }
+
+    .modal__plan-recap span {
+      color: var(--or);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .modal h2 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .modal__lead {
+      color: var(--blanc-dim);
+      font-size: .85rem;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--gris2);
+      border: 1px solid var(--gris3);
+      border-radius: 6px;
+      padding: 15px 13px 7px;
+      color: var(--blanc);
+      font-family: inherit;
+      font-size: .9rem;
+      resize: vertical;
+      transition: border-color .3s var(--ease);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--or);
+      outline: none;
+    }
+
+    .field label {
+      position: absolute;
+      left: 13px;
+      top: 13px;
+      color: var(--blanc-dim);
+      font-size: .9rem;
+      pointer-events: none;
+      transition: all .2s var(--ease);
+    }
+
+    .field input:focus+label,
+    .field input:not(:placeholder-shown)+label,
+    .field textarea:focus+label,
+    .field textarea:not(:placeholder-shown)+label {
+      top: 3px;
+      font-size: .65rem;
+      color: var(--or);
+      letter-spacing: .03em;
+    }
+
+    .modal-error {
+      color: var(--bordeaux);
+      font-size: .8rem;
+      margin: -8px 0 14px;
+    }
+
+    /* ---------- TOAST ---------- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--gris1);
+      border: 1px solid var(--gris3);
+      border-left: 3px solid var(--or);
+      padding: 14px 18px;
+      border-radius: 6px;
+      font-size: .85rem;
+      box-shadow: var(--shadow);
+      z-index: 1100;
+      animation: toastIn .35s var(--ease);
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .btn-v{text-decoration: none; color: #fff; background: #C9A96E; padding: 8px 12px; border-radius: 6px; font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; transition: transform .3s var(--ease), box-shadow .3s var(--ease); margin:20px 0;}
+    .btn-v:hover { color: #C9A96E; background: #fff; transform: translateY(-2px); box-shadow: 0 12px 26px -8px var(--or);}
+  </style>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand" id="brandName">Web<span>Boutik</span></div>
+      <div class="topbar__contact" id="topbarContact">Une question ? <strong>WhatsApp directement</strong></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero__eyebrow">Offre de lancement — places limitées</span>
+      <h1>Une boutique en ligne <em>professionnelle</em>, sans le prix professionnel</h1>
+      <p>Que vous ayez une boutique fixe ou que vous vendiez simplement via WhatsApp et Facebook, on a un forfait adapté
+        à votre budget.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="toggle-row">
+      <div class="toggle" id="paymentToggle" role="tablist" aria-label="Mode de paiement">
+        <button type="button" class="is-active" data-mode="full" role="tab" aria-selected="true">Paiement
+          unique</button>
+        <button type="button" data-mode="split" role="tab" aria-selected="false">En 2 versements</button>
+      </div>
+    </div>
+    <p class="toggle-hint" id="toggleHint">Payez en une seule fois et démarrez immédiatement.</p>
+  </div>
+
+  <main class="container">
+    <div class="plans" id="plansGrid"><!-- généré dynamiquement par script --></div>
+    <a href="../index.html" class="btn-buy btn-v" >Retour a la page d'acceuil</a>
+
+    <section class="trust">
+      <div class="trust__inner">
+        <div class="trust__item">
+          <span>⚡</span>
+          <div><strong>Livraison en 48h</strong>
+            <p>Votre site est en ligne en 2 jours après validation de votre commande.</p>
+          </div>
+        </div>
+        <div class="trust__item">
+          <span>🔒</span>
+          <div><strong>Sans engagement</strong>
+            <p>Vous payez une seule fois, le site vous appartient, pas d'abonnement caché.</p>
+          </div>
+        </div>
+        <div class="trust__item">
+          <span>💬</span>
+          <div><strong>Support réel sur WhatsApp</strong>
+            <p>Une question après la livraison ? On vous répond directement, pas de ticket impersonnel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <h1>Voir les version</h1>
+      <div class="trust__inner">
+        <div class="trust__item">
+          <span>1 </span>
+          <div><strong>Découverte</strong>
+            <p>Pour commencer cette variente à été consus spécialement pour les débutant en commerce en ligne et qui ne posséde pas forcement une boutique.</p>
+            <a href="page/variente-1/index.html" class="btn-v">Voir</a>
+          </div>
+        </div>
+        <div class="trust__item">
+          <span>2</span>
+          <div><strong>Boutique Connectée</strong>
+            <p>Je vous recommande d'acheter cette, variante car elle est intemédiaire et facile a utiliser, ainsi son prix est agréable et  accessible à tous.</p>
+            <a href="page/variente-1/index.html" class="btn-v">Voir</a>
+          </div>
+        </div>
+        <div class="trust__item">
+          <span>3</span>
+          <div><strong>Boutique Premium</strong>
+            <p>Cette varriante est destiner spécialement pour les commerçant ayant une boutique de plus, elle contient également une multitude fonctionnalité et une experience dédier avec un acompagnement d'une semaine.</p>
+            <a href="page/variente-1/index.html" class="btn-v">Voir</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Questions fréquentes</h2>
+      <details class="faq-item">
+        <summary>Pourquoi le forfait "Découverte" est aussi bas ?</summary>
+        <p>C'est une offre de lancement : nous construisons notre portefeuille de clients satisfaits au Niger. Vous
+          bénéficiez d'un vrai site premium à un prix volontairement réduit.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Je n'ai pas de boutique physique, est-ce un problème ?</summary>
+        <p>Non, c'est justement pour vous. Beaucoup de nos clients vendent uniquement via WhatsApp ou Facebook — le site
+          vous donne un lien professionnel à partager partout.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Comment se passe le paiement ?</summary>
+        <p>Vous pouvez payer en une fois, ou en 2 versements (le premier à la commande, le second à la livraison). Tout
+          se discute directement sur WhatsApp.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Que se passe-t-il après avoir cliqué sur "Commander" ?</summary>
+        <p>Vous remplissez un court formulaire avec votre nom et votre besoin, puis vous êtes redirigé vers WhatsApp
+          avec un message déjà prêt à envoyer — il ne reste qu'à cliquer sur "Envoyer".</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="footerYear"></span> WebBoutik — Sites e-commerce premium pour commerçants nigériens. Les prix sont
+      valables pendant la période de lancement.</p>
+  </footer>
+
+  <!-- ---------- MODALE DE COMMANDE ---------- -->
+  <div class="modal-overlay" id="orderModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+      <button class="modal__close" id="orderModalClose" aria-label="Fermer">×</button>
+      <h2 id="orderModalTitle">Finaliser votre demande</h2>
+      <p class="modal__lead">Donnez-nous juste de quoi personnaliser votre message WhatsApp.</p>
+      <div class="modal__plan-recap">
+        <strong id="recapPlanName">—</strong>
+        <span id="recapPlanPrice">—</span>
+      </div>
+      <form id="orderForm">
+        <div class="field">
+          <input type="text" id="orderName" required placeholder=" " autocomplete="name">
+          <label for="orderName">Votre nom</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="orderPhone" placeholder=" " autocomplete="tel">
+          <label for="orderPhone">Votre téléphone (optionnel)</label>
+        </div>
+        <div class="field">
+          <textarea id="orderDescription" rows="3" required placeholder=" "></textarea>
+          <label for="orderDescription">Décrivez votre activité / ce que vous vendez</label>
+        </div>
+        <p class="modal-error" id="orderError" hidden>Merci de remplir votre nom et une courte description.</p>
+        <button type="submit" class="btn-buy btn-buy--primary">Continuer sur WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       CONFIGURATION — modifiez uniquement cette section pour
+       changer le nom de marque, le numéro WhatsApp, les prix et
+       les descriptions de chaque forfait.
+       ============================================================ */
+    const CONFIG = {
+      brandName: "WebBoutik",
+      whatsappNumber: "+22787495815", // remplacez par votre numéro réel, avec indicatif, sans le +
+      currency: "FCFA",
+      plans: [
+        {
+          id: "decouverte",
+          name: "Découverte",
+          tagline: "Pour démarrer en ligne sans se ruiner — idéal si vous n'avez pas de boutique fixe.",
+          price: 10000,
+          ribbonLeft: "Offre de lancement",
+          ribbonRight: "Durée limitée",
+          badge: "",
+          highlighted: false,
+          features: [
+            { text: "Site vitrine 1 page, design premium", strong: false },
+            { text: "Présentation claire de votre activité", strong: false },
+            { text: "Bouton de commande WhatsApp direct", strong: false },
+            { text: "Adapté mobile et ordinateur", strong: false },
+            { text: "Mise en ligne en 48h", strong: false }
+          ]
+        },
+        {
+          id: "boutique",
+          name: "Boutique Connectée",
+          tagline: "Le choix le plus populaire pour vendre sérieusement en ligne.",
+          price: 20000,
+          ribbonLeft: "+ Catalogue illimité",
+          ribbonRight: "Durée limitée",
+          badge: "Populaire",
+          highlighted: true,
+          features: [
+            { text: "Tout Découverte, et :", strong: true },
+            { text: "Catalogue produits illimité", strong: false },
+            { text: "Tableau de bord pour gérer vos produits vous-même", strong: false },
+            { text: "Commandes reçues directement sur WhatsApp", strong: false },
+            { text: "Statistiques simples de vente", strong: false }
+          ]
+        },
+        {
+          id: "premium",
+          name: "Boutique Premium",
+          tagline: "Pour les commerçants qui veulent vraiment se démarquer.",
+          price: 35000,
+          ribbonLeft: "+ Médiathèque & thème",
+          ribbonRight: "Durée limitée",
+          badge: "",
+          highlighted: false,
+          features: [
+            { text: "Tout Boutique Connectée, et :", strong: true },
+            { text: "Médiathèque photos & vidéos publicitaires", strong: false },
+            { text: "Thème visuel personnalisé à votre image", strong: false },
+            { text: "1 mois de support et corrections inclus", strong: false },
+            { text: "Formation rapide à l'utilisation (30 min)", strong: false }
+          ]
+        }
+      ]
+    };
+
+    /* ---------- ÉTAT ---------- */
+    let paymentMode = 'full'; // 'full' ou 'split'
+    let selectedPlan = null;
+
+    /* ---------- UTILITAIRES ---------- */
+    function formatPrice(n) {
+      return Math.round(n).toLocaleString('fr-FR') + ' ' + CONFIG.currency;
+    }
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str == null ? '' : String(str);
+      return div.innerHTML;
+    }
+    function checkIcon() {
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    /* ---------- RENDU DES CARTES DE PRIX (dynamique à partir de CONFIG) ---------- */
+    function renderPlans() {
+      const grid = document.getElementById('plansGrid');
+      grid.innerHTML = '';
+
+      CONFIG.plans.forEach(plan => {
+        const displayPrice = paymentMode === 'split' ? Math.ceil(plan.price / 2) : plan.price;
+        const periodText = paymentMode === 'split'
+          ? `par versement · 2 versements (${formatPrice(plan.price)} au total)`
+          : 'paiement unique';
+
+        const card = document.createElement('article');
+        card.className = 'plan-card' + (plan.highlighted ? ' is-highlight' : '');
+
+        card.innerHTML = `
+      <div class="plan-card__ribbon">
+        <span>${escapeHtml(plan.ribbonLeft)}</span>
+        <span>⏱ ${escapeHtml(plan.ribbonRight)}</span>
+      </div>
+      <div class="plan-card__body">
+        <div class="plan-card__head">
+          <h3 class="plan-card__name">${escapeHtml(plan.name)}</h3>
+          ${plan.badge ? `<span class="plan-card__badge">${escapeHtml(plan.badge)}</span>` : ''}
+        </div>
+        <p class="plan-card__tagline">${escapeHtml(plan.tagline)}</p>
+        <div class="plan-card__price"><strong>${formatPrice(displayPrice)}</strong></div>
+        <span class="plan-card__period">${periodText}</span>
+        <hr class="plan-card__divider">
+        <ul class="plan-card__features">
+          ${plan.features.map(f => `
+            <li class="${f.strong ? 'is-strong' : ''}">
+              ${f.strong ? '' : checkIcon()}
+              <span>${escapeHtml(f.text)}</span>
+            </li>
+          `).join('')}
+        </ul>
+        <button type="button" class="btn-buy ${plan.highlighted ? 'btn-buy--primary' : 'btn-buy--ghost'}" data-plan-id="${plan.id}">
+          Commander ce forfait
+        </button>
+        
+      </div>
+    `;
+
+        card.querySelector('.btn-buy').addEventListener('click', () => openOrderModal(plan, displayPrice, periodText));
+        grid.appendChild(card);
+      });
+    }
+
+    /* ---------- TOGGLE PAIEMENT UNIQUE / EN 2 VERSEMENTS ---------- */
+    const toggleButtons = document.querySelectorAll('#paymentToggle button');
+    const toggleHint = document.getElementById('toggleHint');
+    toggleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleButtons.forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        paymentMode = btn.dataset.mode;
+        toggleHint.textContent = paymentMode === 'split'
+          ? 'Premier versement à la commande, le second à la livraison de votre site.'
+          : 'Payez en une seule fois et démarrez immédiatement.';
+        renderPlans();
+      });
+    });
+
+    /* ---------- MODALE DE COMMANDE → REDIRECTION WHATSAPP ---------- */
+    function openOrderModal(plan, displayPrice, periodText) {
+      selectedPlan = { plan, displayPrice, periodText };
+      document.getElementById('recapPlanName').textContent = plan.name;
+      document.getElementById('recapPlanPrice').textContent = formatPrice(displayPrice) + (paymentMode === 'split' ? ' / versement' : '');
+      document.getElementById('orderError').hidden = true;
+      document.getElementById('orderModal').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeOrderModal() {
+      document.getElementById('orderModal').hidden = true;
+      document.body.style.overflow = '';
+    }
+    document.getElementById('orderModalClose').addEventListener('click', closeOrderModal);
+    document.getElementById('orderModal').addEventListener('click', (e) => {
+      if (e.target.id === 'orderModal') closeOrderModal();
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('orderName').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      const description = document.getElementById('orderDescription').value.trim();
+      const errorEl = document.getElementById('orderError');
+
+      if (!name || !description) {
+        errorEl.hidden = false;
+        return;
+      }
+      errorEl.hidden = true;
+
+      const { plan, displayPrice } = selectedPlan;
+      const paymentLine = paymentMode === 'split'
+        ? `Paiement souhaité : en 2 versements de ${formatPrice(displayPrice)} (total ${formatPrice(plan.price)})`
+        : `Paiement souhaité : en une seule fois (${formatPrice(plan.price)})`;
+
+      const message =
+        `Bonjour, je suis intéressé(e) par le forfait *${plan.name}* à ${formatPrice(plan.price)}.
+ 
+Nom : ${name}
+Téléphone : ${phone || 'non renseigné'}
+${paymentLine}
+ 
+Description de mon activité / besoin :
+${description}`;
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+      showToast('Redirection vers WhatsApp…');
+      setTimeout(() => window.open(url, '_blank'), 500);
+
+      document.getElementById('orderForm').reset();
+      closeOrderModal();
+    });
+
+    /* ---------- INITIALISATION ---------- */
+    function applyBranding() {
+      document.getElementById('brandName').innerHTML = CONFIG.brandName;
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyBranding();
+      renderPlans();
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title id="pageTitle">AL Barka Business — L'élégance au quotidien</title>
+<meta name="description" id="metaDescription" content="AL Barka Business — boutique premium. Catalogue, commandes et expérience cinématique.">
+<meta name="theme-color" content="#0D0D0D">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" id="ogTitle" content="AL Barka Business">
+<meta property="og:description" id="ogDescription" content="L'élégance au quotidien — découvrez notre catalogue premium.">
+<meta property="og:image" content="assets/images/og-cover.jpg">
+
+<!-- Schema.org -->
+<script type="application/ld+json" id="schemaOrg">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "AL Barka Business",
+  "description": "L'élégance au quotidien",
+  "address": "Zinder, Niger"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== LOADER ===================== -->
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <span class="loader__letter">A</span>
+    <span class="loader__letter">L</span>
+    <span class="loader__letter">&nbsp;</span>
+    <span class="loader__letter">B</span>
+    <span class="loader__letter">A</span>
+    <span class="loader__letter">R</span>
+    <span class="loader__letter">K</span>
+    <span class="loader__letter">A</span>
+  </div>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<!-- ===================== GRAIN OVERLAY ===================== -->
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- ===================== TOASTS ===================== -->
+<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ===================== SITE HEADER ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container site-header__inner">
+    <a href="#home" class="logo" id="logoLink" data-route="home">
+      <span class="logo__text" id="logoText">AL Barka</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+      <a href="#home" class="main-nav__link" data-scroll="hero">Accueil</a>
+      <a href="#home" class="main-nav__link" data-scroll="about">Maison</a>
+      <a href="#home" class="main-nav__link" data-scroll="catalogue">Catalogue</a>
+      <a href="#home" class="main-nav__link" data-scroll="lookbook">Lookbook</a>
+      <a href="#home" class="main-nav__link" data-scroll="contact">Contact</a>
+    </nav>
+    <div class="site-header__actions">
+      <button class="icon-btn" id="cartBtn" aria-label="Ouvrir le panier" aria-haspopup="dialog" aria-controls="cartDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span class="icon-btn__badge" id="cartBadge" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="adminBtn" aria-label="Espace administrateur" aria-haspopup="dialog" aria-controls="loginModal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 19c1.4-3.6 4-5.4 7.5-5.4s6.1 1.8 7.5 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" hidden>
+  <a href="#home" data-scroll="hero">Accueil</a>
+  <a href="#home" data-scroll="about">Maison</a>
+  <a href="#home" data-scroll="catalogue">Catalogue</a>
+  <a href="#home" data-scroll="lookbook">Lookbook</a>
+  <a href="#home" data-scroll="contact">Contact</a>
+</nav>
+
+<!-- ===================== PAGE: HOME ===================== -->
+<main id="page-home" class="page page--home">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bg parallax" data-speed="0.25" aria-hidden="true"></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="container hero__content">
+      <p class="eyebrow reveal" id="heroEyebrow">Maison fondée à Zinder</p>
+      <h1 class="hero__title" id="heroTitle" data-typing="">L'art du raffinement</h1>
+      <p class="hero__subtitle reveal" id="heroSubtitle">Chaque pièce raconte une histoire d'exception</p>
+      <div class="hero__actions reveal">
+        <button class="btn btn--primary" data-scroll="catalogue">Découvrir le catalogue</button>
+        <button class="btn btn--ghost" id="heroWhatsapp">Nous écrire</button>
+      </div>
+    </div>
+    <button class="hero__scroll-cue" data-scroll="about" aria-label="Défiler vers le bas">
+      <span></span>
+    </button>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about__grid">
+      <div class="about__media parallax" data-speed="0.12">
+        
+        <img src="../../file_000000005e247230a40ed2466ab39a6e.png" alt="">
+      </div>
+      <div class="about__text">
+        <p class="eyebrow reveal">Notre maison</p>
+        <h2 class="reveal reveal--slide">L'élégance se transmet,<br>elle ne s'improvise pas.</h2>
+        <p class="reveal reveal--slide" id="aboutText">Depuis ses débuts, AL Barka Business sélectionne avec soin des pièces qui allient héritage et modernité, pour une clientèle qui ne transige pas sur la qualité.</p>
+        <ul class="about__stats reveal">
+          <li><strong id="statYears">5+</strong><span>années d'excellence</span></li>
+          <li><strong id="statClients">1200+</strong><span>clients satisfaits</span></li>
+          <li><strong id="statPieces">300+</strong><span>pièces uniques</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="catalogue" id="catalogue">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Le catalogue</p>
+        <h2>Une sélection pensée pour vous</h2>
+      </div>
+      <div class="catalogue__filters reveal" id="categoryFilters" role="tablist" aria-label="Filtrer par catégorie">
+        <button class="chip is-active" data-category="all" role="tab" aria-selected="true">Tout</button>
+      </div>
+      <div class="catalogue__grid" id="productsGrid" aria-live="polite">
+        <!-- product cards injected by script.js -->
+      </div>
+      <p class="catalogue__empty" id="catalogueEmpty" hidden>Aucun produit dans cette catégorie pour le moment.</p>
+    </div>
+  </section>
+
+  <!-- LOOKBOOK / MEDIA -->
+  <section class="lookbook" id="lookbook">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Lookbook</p>
+        <h2>Univers visuel de la maison</h2>
+      </div>
+      <div class="lookbook__grid" id="lookbookGrid">
+        <p class="lookbook__empty" id="lookbookEmpty">La médiathèque s'enrichira ici dès l'ajout de visuels depuis le tableau de bord.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container contact__grid">
+      <div class="contact__intro reveal">
+        <p class="eyebrow">Nous contacter</p>
+        <h2>Une question, une commande sur-mesure ?</h2>
+        <p class="contact__lead">Notre équipe vous répond avec soin, en moins de 24h.</p>
+      </div>
+      <div class="contact__cards reveal">
+        <a class="contact-card" id="contactWhatsapp" href="#" target="_blank" rel="noopener">
+          <span class="contact-card__icon">💬</span>
+          <span class="contact-card__label">WhatsApp</span>
+          <span class="contact-card__value" id="contactWhatsappValue">+227 87 22 99 11</span>
+        </a>
+        <a class="contact-card" id="contactEmail" href="#">
+          <span class="contact-card__icon">✉️</span>
+          <span class="contact-card__label">Email</span>
+          <span class="contact-card__value" id="contactEmailValue">contact@albarka.com</span>
+        </a>
+        <div class="contact-card contact-card--static">
+          <span class="contact-card__icon">📍</span>
+          <span class="contact-card__label">Adresse</span>
+          <span class="contact-card__value" id="contactAddressValue">Zinder, Niger</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <span class="logo__text" id="footerLogo">AL Barka</span>
+        <p id="footerSlogan">L'élégance au quotidien</p>
+      </div>
+      <p class="site-footer__copy">© <span id="footerYear"></span> — Tous droits réservés.</p>
+      <button class="link-btn" id="footerAdminLink">Espace administrateur</button>
+    </div>
+  </footer>
+</main>
+
+<!-- ===================== PAGE: DASHBOARD ===================== -->
+<section id="page-dashboard" class="page page--dashboard" hidden>
+  <div class="dash">
+    <aside class="dash__sidebar">
+      <div class="dash__brand">
+        <span class="logo__text">Boutique</span>
+        <span class="dash__brand-sub">Tableau de bord</span>
+      </div>
+      <nav class="dash__nav" aria-label="Navigation du tableau de bord">
+        <button class="dash__nav-link is-active" data-tab="stats">📊 Tableau de bord</button>
+        <button class="dash__nav-link" data-tab="config">⚙️ Configuration</button>
+        <button class="dash__nav-link" data-tab="products">📦 Produits</button>
+        <button class="dash__nav-link" data-tab="orders">🛒 Commandes</button>
+        
+      
+      </nav>
+      <div class="dash__sidebar-foot">
+        <button class="btn btn--ghost btn--small" id="backToSiteBtn">← Retour au site</button>
+        <button class="link-btn link-btn--danger" id="logoutBtn">Déconnexion</button>
+      </div>
+    </aside>
+
+    <div class="dash__main">
+      <header class="dash__topbar">
+        <button class="hamburger hamburger--dash" id="dashMenuBtn" aria-label="Ouvrir le menu du tableau de bord">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 id="dashTabTitle">Tableau de bord</h1>
+        <div class="dash__topbar-actions">
+          <button class="btn btn--ghost btn--small" id="exportBtn">Exporter</button>
+          <label class="btn btn--ghost btn--small file-btn">
+            Importer
+            <input type="file" id="importInput" accept="application/json" hidden>
+          </label>
+        </div>
+      </header>
+
+      <!-- TAB: STATS -->
+      <div class="dash__panel is-active" data-panel="stats">
+        <div class="stat-grid">
+          <div class="stat-card reveal">
+            <span class="stat-card__icon">📦</span>
+            <strong id="statProducts">0</strong>
+            <span>Produits</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-card__icon">🛒</span>
+            <strong id="statOrders">0</strong>
+            <span>Commandes</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-card__icon">⏳</span>
+            <strong id="statPending">0</strong>
+            <span>En attente</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-card__icon">✅</span>
+            <strong id="statDelivered">0</strong>
+            <span>Livrées</span>
+          </div>
+        </div>
+        <div class="panel-box reveal">
+          <h3>Dernières commandes</h3>
+          <div id="recentOrdersList" class="simple-list">
+            <p class="empty-hint">Aucune commande pour le moment.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: CONFIG -->
+      <div class="dash__panel" data-panel="config">
+        <form id="configForm" class="form-grid">
+          <div class="field">
+            <input type="text" id="cfgSiteName" required placeholder=" ">
+            <label for="cfgSiteName">Nom du site</label>
+          </div>
+          <div class="field">
+            <input type="text" id="cfgSiteSlogan" placeholder=" ">
+            <label for="cfgSiteSlogan">Slogan</label>
+          </div>
+          <div class="field">
+            <input type="text" id="cfgSiteLogo" placeholder=" ">
+            <label for="cfgSiteLogo">Texte du logo</label>
+          </div>
+          <div class="field">
+            <input type="tel" id="cfgWhatsapp" placeholder=" ">
+            <label for="cfgWhatsapp">Numéro WhatsApp (avec indicatif)</label>
+          </div>
+          <div class="field">
+            <input type="email" id="cfgEmail" placeholder=" ">
+            <label for="cfgEmail">Email de contact</label>
+          </div>
+          <div class="field">
+            <input type="text" id="cfgAddress" placeholder=" ">
+            <label for="cfgAddress">Adresse</label>
+          </div>
+          <div class="field field--color">
+            <label for="cfgPrimaryColor">Couleur principale</label>
+            <input type="color" id="cfgPrimaryColor">
+          </div>
+          <div class="field field--color">
+            <label for="cfgSecondaryColor">Couleur secondaire</label>
+            <input type="color" id="cfgSecondaryColor">
+          </div>
+          <div class="field field--full">
+            <textarea id="cfgHeroTitle" rows="1" placeholder=" "></textarea>
+            <label for="cfgHeroTitle">Titre de la page d'accueil</label>
+          </div>
+          <div class="field field--full">
+            <textarea id="cfgHeroSubtitle" rows="1" placeholder=" "></textarea>
+            <label for="cfgHeroSubtitle">Sous-titre de la page d'accueil</label>
+          </div>
+          <div class="field field--full">
+            <textarea id="cfgAboutText" rows="3" placeholder=" "></textarea>
+            <label for="cfgAboutText">Texte "Notre maison"</label>
+          </div>
+          <hr class="field--full">
+          <div class="field">
+            <input type="password" id="cfgNewPassword" placeholder=" " autocomplete="new-password">
+            <label for="cfgNewPassword">Nouveau mot de passe admin (laisser vide pour garder l'actuel)</label>
+          </div>
+          <div class="field--full form-actions">
+            <button type="submit" class="btn btn--primary">Enregistrer les modifications</button>
+            <span class="save-hint" id="configSaveHint"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB: PRODUCTS -->
+      <div class="dash__panel" data-panel="products">
+        <div class="panel-box reveal">
+          <h3 id="productFormTitle">Ajouter un produit</h3>
+          <form id="productForm" class="form-grid">
+            <input type="hidden" id="productId">
+            <div class="field">
+              <input type="text" id="prodName" required placeholder=" ">
+              <label for="prodName">Nom du produit</label>
+            </div>
+            <div class="field">
+              <input type="text" id="prodCategory" required placeholder=" " list="categorySuggestions">
+              <label for="prodCategory">Catégorie</label>
+              <datalist id="categorySuggestions">
+                <option value="Tissu"></option>
+                <option value="Model Homme"></option>
+                <option value="Model Femme"></option>
+                <option value="Model Enfant"></option>
+                <option value="Parfum"></option>
+                <option value="Cosmétique"></option>
+                <option value="Chaussure"></option>
+                <option value="Accessoire"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <input type="number" id="prodPrice" min="0" step="1" required placeholder=" ">
+              <label for="prodPrice">Prix (FCFA)</label>
+            </div>
+            <div class="field">
+              <input type="number" id="prodStock" min="0" step="1" placeholder=" ">
+              <label for="prodStock">Stock disponible</label>
+            </div>
+            <div class="field field--full">
+              <textarea id="prodDescription" rows="3" placeholder=" "></textarea>
+              <label for="prodDescription">Description</label>
+            </div>
+            <div class="field field--full">
+              <label class="upload-label">Image du produit</label>
+              <div class="dropzone" id="productDropzone" tabindex="0" role="button" aria-label="Glisser-déposer une image ou choisir un fichier">
+                <p>Glissez une image ici ou <span class="dropzone__browse">choisissez un fichier</span></p>
+                <input type="file" id="prodImageInput" accept="image/png,image/jpeg,image/webp" hidden>
+              </div>
+              <img id="prodImagePreview" class="image-preview" hidden alt="Aperçu du produit">
+            </div>
+            <div class="field">
+              <label class="checkbox">
+                <input type="checkbox" id="prodFeatured">
+                <span>Produit mis en avant</span>
+              </label>
+            </div>
+            <div class="field--full form-actions">
+              <button type="submit" class="btn btn--primary" id="productSubmitBtn">Ajouter le produit</button>
+              <button type="button" class="btn btn--ghost" id="productCancelEdit" hidden>Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel-box reveal">
+          <h3>Liste des produits (<span id="productCount">0</span>)</h3>
+          <div class="table-list" id="productsList">
+            <p class="empty-hint">Aucun produit enregistré.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: ORDERS -->
+      <div class="dash__panel" data-panel="orders">
+        <div class="panel-box reveal">
+          <div class="panel-box__head">
+            <h3>Commandes (<span id="ordersCount">0</span>)</h3>
+            <button class="btn btn--ghost btn--small" id="clearDeliveredBtn">Effacer les commandes livrées</button>
+          </div>
+          <div class="table-list" id="ordersList">
+            <p class="empty-hint">Aucune commande pour le moment.</p>
+          </div>
+        </div>
+      </div>
+
+
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOGIN MODAL ===================== -->
+<div class="modal-overlay" id="loginModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <button class="modal__close" id="loginModalClose" aria-label="Fermer">×</button>
+    <h2 id="loginModalTitle">Espace administrateur</h2>
+    <p class="modal__lead">Entrez le mot de passe pour accéder au tableau de bord.</p>
+    <form id="loginForm">
+      <div class="field">
+        <input type="password" id="loginPassword" required placeholder=" " autocomplete="current-password">
+        <label for="loginPassword">Mot de passe</label>
+      </div>
+      <p class="form-error" id="loginError" hidden>Mot de passe incorrect.</p>
+      mot de passe : 0000
+      <button type="submit" class="btn btn--primary btn--full">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== PRODUCT MODAL ===================== -->
+<div class="modal-overlay" id="productModal" hidden>
+  <div class="modal modal--product" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <button class="modal__close" id="productModalClose" aria-label="Fermer">×</button>
+    <div class="modal--product__media" id="productModalMedia"></div>
+    <div class="modal--product__body">
+      <p class="eyebrow" id="productModalCategory">Catégorie</p>
+      <h2 id="productModalTitle">Nom du produit</h2>
+      <p class="modal--product__price" id="productModalPrice">0 FCFA</p>
+      <p class="modal--product__desc" id="productModalDesc">Description</p>
+      <div class="quantity-control">
+        <button type="button" id="qtyMinus" aria-label="Diminuer la quantité">−</button>
+        <span id="qtyValue">1</span>
+        <button type="button" id="qtyPlus" aria-label="Augmenter la quantité">+</button>
+      </div>
+      <button class="btn btn--primary btn--full" id="addToCartBtn">Ajouter au panier</button>
+      <button class="btn btn--ghost btn--full" id="orderNowBtn">Commander via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="drawer-overlay" id="cartDrawerOverlay" hidden>
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <header class="drawer__head">
+      <h2 id="cartDrawerTitle">Votre panier</h2>
+      <button class="modal__close" id="cartDrawerClose" aria-label="Fermer le panier">×</button>
+    </header>
+    <div class="drawer__body" id="cartItemsList">
+      <p class="empty-hint">Votre panier est vide.</p>
+    </div>
+    <footer class="drawer__foot">
+      <div class="drawer__total">
+        <span>Total</span>
+        <strong id="cartTotal">0 FCFA</strong>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="field">
+          <input type="text" id="checkoutName" required placeholder=" ">
+          <label for="checkoutName">Votre nom</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="checkoutPhone" required placeholder=" ">
+          <label for="checkoutPhone">Votre téléphone</label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Valider la commande via WhatsApp</button>
+      </form>
+    </footer>
+  </aside>
+</div>
+
+<!-- ===================== TEMPLATES ===================== -->
+<template id="productCardTemplate">
+  <article class="product-card reveal reveal--slide">
+    <button class="product-card__media" data-action="open"></button>
+    <div class="product-card__body">
+      <p class="product-card__category"></p>
+      <h3 class="product-card__name"></h3>
+      <p class="product-card__price"></p>
+      <button class="btn btn--ghost btn--small" data-action="add">Ajouter au panier</button>
+    </div>
+  </article>
+</template>
+
+<script src="script.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

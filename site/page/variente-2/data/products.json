@@ -1,0 +1,35 @@
+[
+  {
+    "id": "p1001",
+    "name": "Boubou Brodé Royal",
+    "category": "Tissu",
+    "price": 45000,
+    "description": "Boubou en bazin riche, broderie artisanale fil d'or, coupe ample pour les grandes occasions.",
+    "image": "",
+    "stock": 8,
+    "featured": true,
+    "createdAt": "2026-01-15T10:00:00.000Z"
+  },
+  {
+    "id": "p1002",
+    "name": "Ensemble Model Femme Soie",
+    "category": "Model Femme",
+    "price": 38000,
+    "description": "Ensemble deux pièces en soie naturelle, finitions cousues main, doublure satinée.",
+    "image": "",
+    "stock": 5,
+    "featured": true,
+    "createdAt": "2026-01-16T10:00:00.000Z"
+  },
+  {
+    "id": "p1003",
+    "name": "Costume Model Homme Trois Pièces",
+    "category": "Model Homme",
+    "price": 52000,
+    "description": "Costume sur-mesure, laine légère, coupe ajustée, idéal cérémonies et bureau.",
+    "image": "",
+    "stock": 3,
+    "featured": false,
+    "createdAt": "2026-01-17T10:00:00.000Z"
+  }
+]
